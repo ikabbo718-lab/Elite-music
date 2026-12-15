@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Elite Music — your personal offline music player.">
+  <title>Elite Music</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/icon-192.png">
+  <link rel="stylesheet" href="./css/main.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Elite Music home">
+        <span class="brand-mark">♫</span><span>Elite<span class="brand-light"> Music</span></span>
+      </a>
+      <div class="top-actions">
+        <button class="icon-btn" id="importTop" aria-label="Import music" title="Import music">＋</button>
+        <button class="avatar" id="settingsTop" aria-label="Settings">E</button>
+      </div>
+    </header>
+
+    <main id="mainContent">
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="eyebrow">YOUR PERSONAL SOUNDTRACK</div>
+          <h1>Music that<br><span>moves with you.</span></h1>
+          <p>Your music, ready whenever you are. No connection required.</p>
+          <button class="primary-btn" id="heroImport">＋ Import your music</button>
+        </div>
+        <div class="section-head"><div><div class="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Recently added</h2></div><button class="text-btn" data-nav="library">See all</button></div>
+        <div class="song-list compact" id="recentList"></div>
+        <div class="empty-state" id="homeEmpty"><div class="empty-icon">♫</div><h3>Your soundtrack starts here</h3><p>Import audio files from your device to build your library.</p></div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="page-heading"><div class="eyebrow">YOUR COLLECTION</div><h1>Library</h1><p>All your music, in one place.</p></div>
+        <div class="library-tools">
+          <label class="searchbox"><span>⌕</span><input id="librarySearch" type="search" placeholder="Search your music..." autocomplete="off"></label>
+          <select id="sortSongs" aria-label="Sort songs"><option value="added">Recently added</option><option value="title">Title</option><option value="artist">Artist</option></select>
+        </div>
+        <div class="library-count" id="libraryCount">0 songs</div>
+        <div class="song-list" id="libraryList"></div>
+        <div class="empty-state" id="libraryEmpty"><div class="empty-icon">♫</div><h3>Your library is empty</h3><p>Bring your favorite tracks here from your device.</p><button class="primary-btn" id="libraryImport">Import music</button></div>
+      </section>
+
+      <section class="view" id="view-playlists">
+        <div class="page-heading"><div class="eyebrow">MADE BY YOU</div><h1>Playlists</h1><p>Collections for every moment.</p></div>
+        <button class="outline-btn create-playlist" id="createPlaylist">＋ Create playlist</button>
+        <div class="playlist-grid" id="playlistGrid"></div>
+        <div class="empty-state" id="playlistEmpty"><div class="empty-icon">▤</div><h3>No playlists yet</h3><p>Create a playlist and add songs from your library.</p></div>
+        <div class="playlist-detail" id="playlistDetail" hidden></div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Manage your app and offline music.</p></div>
+        <div class="settings-card">
+          <div><h3>Storage usage</h3><p id="storageText">Checking device storage…</p></div>
+          <div class="storage-track"><span id="storageBar"></span></div>
+          <button class="outline-btn full" id="refreshStorage">Refresh storage info</button>
+        </div>
+        <div class="settings-card row-card"><div><h3>Install Elite Music</h3><p>Add the player to your home screen.</p></div><button class="outline-btn" id="installBtn" disabled>Install</button></div>
+        <div class="settings-card"><h3>Offline music</h3><p>Your imported songs are stored in this browser on this device.</p><button class="danger-btn" id="deleteAll">Delete all offline songs</button></div>
+        <div class="settings-card"><h3>About</h3><p>Elite Music · Personal offline music player</p><p class="muted-small">Your music stays on your device. This starter version does not upload or share audio.</p></div>
+      </section>
+    </main>
+
+    <div class="now-playing" id="nowPlaying" hidden>
+      <div class="now-art" id="miniArt">♫</div>
+      <div class="now-meta"><strong id="miniTitle">Nothing playing</strong><span id="miniArtist">Choose a song</span></div>
+      <button class="player-icon" id="miniPlay" aria-label="Play or pause">▶</button>
+      <button class="player-icon" id="expandPlayer" aria-label="Expand player">⌃</button>
+    </div>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-nav="home"><span>⌂</span>Home</button>
+      <button class="nav-item" data-nav="library"><span>▤</span>Library</button>
+      <button class="nav-item" data-nav="playlists"><span>♫</span>Playlists</button>
+      <button class="nav-item" data-nav="settings"><span>⚙</span>Settings</button>
+    </nav>
+  </div>
+
+  <div class="player-overlay" id="playerOverlay" hidden>
+    <div class="player-sheet">
+      <div class="sheet-top"><button class="player-icon" id="closePlayer" aria-label="Close player">⌄</button><span>NOW PLAYING</span><button class="player-icon" id="queueToggle" aria-label="Show queue">☷</button></div>
+      <div class="large-art" id="largeArt">♫</div>
+      <div class="track-info"><div><h2 id="playerTitle">Nothing playing</h2><p id="playerArtist">Choose a song from your library</p></div><button class="player-icon" id="favoriteCurrent" aria-label="Favorite">♡</button></div>
+      <div class="progress-wrap"><input type="range" id="seekBar" min="0" max="1000" value="0" aria-label="Seek"><div class="time-row"><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div></div>
+      <div class="main-controls">
+        <button class="player-icon" id="shuffleBtn" aria-label="Shuffle">⤨</button>
+        <button class="player-icon" id="previousBtn" aria-label="Previous">|◀</button>
+        <button class="play-circle" id="mainPlay" aria-label="Play">▶</button>
+        <button class="player-icon" id="nextBtn" aria-label="Next">▶|</button>
+        <button class="player-icon" id="repeatBtn" aria-label="Repeat">↻</button>
+      </div>
+      <div class="volume-row"><span>◖</span><input type="range" id="volumeBar" min="0" max="1" step="0.01" value="0.8" aria-label="Volume"><span>◗</span></div>
+      <div class="queue-panel" id="queuePanel" hidden><h3>Up next</h3><div id="queueList"></div></div>
+    </div>
+  </div>
+
+  <input type="file" id="filePicker" accept="audio/*" multiple hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
